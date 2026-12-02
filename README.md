@@ -1,4 +1,4 @@
-# Netzwerk-Chat v1.5.0
+# Netzwerk-Chat v1.6.0
 
 Lokaler Netzwerk-Chat als Website. Das Programm läuft auf **einem** Rechner im Netzwerk –
 alle anderen öffnen nur die Seite im Browser. Keine Installation auf den Arbeitsplätzen.
@@ -16,6 +16,7 @@ alle anderen öffnen nur die Seite im Browser. Keine Installation auf den Arbeit
   solange das Programm auf dem Server läuft. **Beim Neustart werden alle Chats verworfen.**
 - **Hinweis auf neue Nachrichten auch bei minimiertem Fenster:** Windows-Benachrichtigung mit
   Absender und Text (nach einmaliger Freigabe), blinkender Fenstertitel, Symbol mit Zähler
+- **Eigenes App-Symbol** beim Speichern als Web-App auf iPad/iPhone oder Android
 - Ungelesen-Zähler, Hinweiston (abschaltbar)
 - Nur Python-Standardbibliothek (Python ≥ 3.7) – als fertige Windows-exe oder auf einer
   **GL.iNet Brume 2** (Offline-Installationspaket)
@@ -75,6 +76,17 @@ das ist normal.
 ```json
 { "policies": { "Authentication": { "NTLM": ["SERVERNAME"], "AllowNonFQDN": { "NTLM": true } } } }
 ```
+
+## Als Web-App auf dem iPad / iPhone
+<img src="docs/app-symbol.png" alt="App-Symbol des Netzwerk-Chats" width="110" align="right">
+
+1. Seite in **Safari** öffnen (`http://SERVERNAME:8090`).
+2. **Teilen** (Quadrat mit Pfeil) → **Zum Home-Bildschirm** → **Hinzufügen**.
+3. Auf dem Home-Bildschirm erscheint „Netzwerk-Chat“ mit eigenem Symbol und öffnet ohne Safari-Leisten.
+
+Hinweis: Eine Web-App auf dem Home-Bildschirm hat ihre eigene Anmeldung (getrennt von Safari) –
+beim ersten Start einmal den Namen eingeben, danach bleibt sie 30 Tage angemeldet.
+Ein schon früher gespeichertes Lesezeichen behält sein altes Bild: entfernen und neu hinzufügen.
 
 ## Neue Nachrichten bei minimiertem Fenster
 Ist das Chat-Fenster minimiert, verdeckt oder im Hintergrund, macht eine neue Nachricht sich bemerkbar durch:
@@ -159,9 +171,9 @@ Netzwerk-Chat läuft auch auf einer **GL.iNet Brume 2** – dann ist kein Window
 Das Offline-Paket enthält Python 3, auf der Brume 2 ist **kein Internet** nötig:
 
 ```
-scp -O NetzwerkChat-v1.5.0-brume2-offline.tar.gz root@<IP-der-Brume>:/tmp/
+scp -O NetzwerkChat-v1.6.0-brume2-offline.tar.gz root@<IP-der-Brume>:/tmp/
 ssh root@<IP-der-Brume>
-cd /tmp && tar -xzf NetzwerkChat-v1.5.0-brume2-offline.tar.gz
+cd /tmp && tar -xzf NetzwerkChat-v1.6.0-brume2-offline.tar.gz
 sh NetzwerkChat-brume2/install.sh
 ```
 Installiert nach `/root/Netzwerk-Chat`, richtet den Autostart ein und gibt den Port in der Firewall frei.
